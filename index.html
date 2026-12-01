@@ -127,6 +127,26 @@ input[type=range]::-moz-range-thumb{width:24px;height:32px;border:0;border-radiu
 .tabs{grid-area:tabs;display:none;grid-template-columns:repeat(3,1fr);gap:6px}
 .tabs .b{padding:10px 4px}
 
+.lcd{overflow:hidden}
+
+/* ---- everything except the short landscape layout: title + artist get the full deck width, below the art ---- */
+@media not all and (orientation:landscape) and (max-height:560px){
+  .top{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);row-gap:0;grid-template-rows:auto auto 1fr auto auto;
+    grid-template-areas:"art lcd" "art dev" "art btns" "name name" "artist artist"}
+  .info{display:contents}
+  .art{grid-area:art}
+  .lcd{grid-area:lcd;padding:0 8px}
+  .info>.row{grid-area:dev}
+  .btns3{grid-area:btns;align-self:end}
+  .tname,.tart{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+  .tname{grid-area:name;margin-top:12px;font-size:20px;line-height:1.25}
+  .tart{grid-area:artist;margin-top:3px;line-height:1.3}
+}
+@media (max-width:480px) and (orientation:portrait){
+  .lcd .seg{font-size:30px}
+  .rem .seg{font-size:22px}
+}
+
 /* ---- INNER SCREEN (Fold open, tablets): two columns, fills the screen ---- */
 @media (min-width:700px) and (min-height:561px){
   .app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
@@ -151,7 +171,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:32px;border:0;border-radiu
   .deckp{padding:10px}
   .top{grid-template-columns:minmax(0,calc(100dvh - 190px)) minmax(0,1fr)}
   .lcd{height:48px}.lcd .seg{font-size:26px}
-  .tname{font-size:19px;margin-top:6px}
+  .tname{font-size:19px;margin-top:6px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
   .prog{margin-top:8px}.prog .seg{font-size:22px}
   .ctl{margin-top:8px}.ctl .b{height:clamp(42px,13dvh,58px)}
 }
