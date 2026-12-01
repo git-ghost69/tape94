@@ -384,7 +384,8 @@ async function api(method, path, body, retry = true){
   if (r.status === 429) { backoffUntil = Date.now() + (+(r.headers.get('Retry-After') || 3)) * 1000; throw Object.assign(new Error('Slow down — rate limited'), { quiet:true }); }
   const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch(e) {}
   if (!r.ok) {
-    const m = j?.error?.message || ('HTTP ' + r.status);
+    let m = j?.error?.message || (!j && txt ? txt.slice(0, 160) : '') || ('HTTP ' + r.status);
+    if (r.status === 403 && /not be registered/i.test(m)) m = 'Spotify blocked this account — add it under User Management in the Spotify dashboard';
     throw Object.assign(new Error(r.status === 404 ? 'No active device — tap the folder to pick one' : m), { status:r.status });
   }
   return j;
